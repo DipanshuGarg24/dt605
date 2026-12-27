@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DT-605 Strategic Technology Management — 10-Page Exam Prep Guide</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2d5a8c;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --success: #059669;
+    --success-soft: #d1fae5;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    display: flex;
+    min-height: 100vh;
+  }
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 20;
+    transition: transform 0.25s ease;
+  }
+  .sidebar-header {
+    padding: 18px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .sidebar-header h1 { font-size: 1.05rem; letter-spacing: 0.3px; }
+  .sidebar-header p { font-size: 0.78rem; color: #cbd5e1; margin-top: 4px; }
+  .progress-box {
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.18);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .progress-row { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+  .progress-bar-bg { height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: #34d399; width: 0%; transition: width 0.3s ease; }
+  .timer-row {
+    margin-top: 10px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem; color: #e2e8f0;
+  }
+  .timer-btn {
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 0.72rem;
+  }
+  .timer-btn:hover { background: rgba(255,255,255,0.25); }
+  .nav-list { list-style: none; padding: 8px 0; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px; cursor: pointer; font-size: 0.84rem;
+    border-left: 3px solid transparent; transition: background 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.08); }
+  .nav-item.active { background: rgba(255,255,255,0.16); border-left-color: #fbbf24; font-weight: 600; }
+  .nav-badge {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700;
+  }
+  .nav-item.done .nav-badge { background: #10b981; color: #fff; }
+  .nav-meta { margin-left: auto; font-size: 0.7rem; color: #cbd5e1; white-space: nowrap; }
+  .sidebar-footer {
+    padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; gap: 8px;
+  }
+  .btn-reset {
+    width: 100%; padding: 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.3);
+    background: transparent; color: #f8fafc; font-size: 0.76rem; cursor: pointer;
+  }
+  .btn-reset:hover { background: rgba(220,38,38,0.4); border-color: #f87171; }
+
+  /* Main */
+  .main { margin-left: 280px; flex: 1; padding: 24px 32px 60px; max-width: 1040px; }
+  .mobile-bar { display: none; margin-bottom: 16px; justify-content: space-between; align-items: center; }
+  .menu-toggle {
+    background: var(--primary); color: #fff; border: none; padding: 8px 12px;
+    border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+  }
+  .page { display: none; animation: fadeIn 0.2s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 22px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .page-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.6px; }
+  .page-title { font-size: 1.4rem; color: var(--primary); margin-top: 2px; }
+  .page-time { font-size: 0.82rem; color: var(--muted); }
+  .complete-btn {
+    padding: 9px 16px; border-radius: 6px; border: 2px solid var(--success);
+    background: #fff; color: var(--success); font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .complete-btn.completed { background: var(--success); color: #fff; }
+  .complete-btn:hover { opacity: 0.9; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 22px; margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .topic-badge {
+    display: inline-block; background: #e0f2fe; color: #0369a1;
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .card h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 8px; }
+  .card h3 { font-size: 0.96rem; color: var(--primary-light); margin: 12px 0 6px; }
+  .core-box {
+    background: #eff6ff; border-left: 4px solid var(--primary);
+    padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 0.9rem; margin-bottom: 12px;
+  }
+  .trick-box {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 0.86rem; margin-top: 10px;
+  }
+  .drdo-box {
+    background: var(--success-soft); border-left: 4px solid var(--success);
+    padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 0.86rem; margin-top: 8px;
+  }
+  .quote {
+    font-style: italic; color: #334155; background: #f1f5f9;
+    padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 0.88rem;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem;
+  }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+  ul, ol { margin-left: 20px; font-size: 0.88rem; }
+  li { margin-bottom: 4px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .mini-card {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 0.84rem;
+  }
+  .mini-card strong { color: var(--primary); display: block; margin-bottom: 4px; }
+  .formula {
+    background: #0f172a; color: #e2e8f0; font-family: 'Consolas', monospace;
+    padding: 8px 12px; border-radius: 6px; font-size: 0.86rem; margin: 8px 0; overflow-x: auto;
+  }
+  .page-nav {
+    display: flex; justify-content: space-between; margin-top: 22px; gap: 12px;
+  }
+  .nav-btn {
+    padding: 10px 18px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card); color: var(--primary); font-weight: 600; cursor: pointer; font-size: 0.88rem;
+  }
+  .nav-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Checklist for Page 10 */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 5px 0;
+    border-bottom: 1px dashed var(--border); font-size: 0.84rem; cursor: pointer;
+  }
+  .check-item input { margin-top: 3px; accent-color: var(--success); }
+  .check-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px; }
+    .mobile-bar { display: flex; }
+  }
+  @media print {
+    .sidebar, .mobile-bar, .page-nav, .complete-btn { display: none !important; }
+    .main { margin-left: 0; max-width: 100%; padding: 0; }
+    .page { display: block !important; page-break-after: always; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>DT-605 Exam Guide</h1>
+    <p>Strategic Technology Management<br>10 Pages &bull; ~40 Min Total Read</p>
+  </div>
+  <div class="progress-box">
+    <div class="progress-row">
+      <span>Overall Progress</span>
+      <span id="progressText">0 / 10 (0%)</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="timer-row">
+      <span>Study Timer: <strong id="timerDisplay">00:00</strong></span>
+      <div>
+        <button class="timer-btn" id="timerToggle" onclick="toggleTimer()">Pause</button>
+        <button class="timer-btn" onclick="resetTimer()">0</button>
+      </div>
+    </div>
+  </div>
+  <ul class="nav-list" id="navList"></ul>
+  <div class="sidebar-footer">
+    <button class="btn-reset" onclick="resetAll()">Reset All Progress</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="mobile-bar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776; Pages</button>
+    <span style="font-weight:700;color:var(--primary);font-size:0.9rem;">DT-605 (10 Pages)</span>
+  </div>
+
+  <!-- PAGE 1 -->
+  <section class="page" data-page="1" data-title="Overview + Topics 1–2" data-mins="3">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 1 of 10 &bull; Part A: People &amp; Knowledge</div>
+        <h1 class="page-title">Exam Strategy + Topics 1 &amp; 2</h1>
+        <div class="page-time">Estimated read: 3 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(1)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <h2>Exam Answer Blueprint</h2>
+      <div class="core-box"><strong>Universal 6-Part Answer Order:</strong> Definition (sir's words) &rarr; Simple Diagram &rarr; Key Points (Table/List) &rarr; DRDO/Case Example &rarr; One-line Conclusion.</div>
+      <p style="font-size:0.88rem;"><strong>How to score maximum in 40 mins:</strong> Learn the <em>Core Idea</em> + <em>Memory Trick</em> for each topic first, then scan the table and DRDO example. Use Page 10's 60-question self-test before sleeping.</p>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 1 of 20</span>
+      <h2>Aligning HR Strategy with R&amp;D Goals</h2>
+      <div class="core-box"><strong>Core Idea:</strong> HR and R&amp;D must plan together: right people + right skills + right culture &rarr; innovation. Silos stall innovation.</div>
+      <div class="quote">"When HR and R&amp;D operate in silos, innovation stalls. Aligning talent strategy with research goals ensures the right people, skills and culture are in place to drive breakthrough outcomes and sustain competitive advantage."</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>4 Common Misalignments (TSCC)</strong>
+          <ul>
+            <li><b>Talent gaps:</b> missing specialized skills</li>
+            <li><b>Siloed cultures:</b> isolated HR &amp; R&amp;D</li>
+            <li><b>Competing priorities:</b> conflicting objectives</li>
+            <li><b>Communication barriers:</b> delayed decisions</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>Pillars &bull; Framework &bull; Goals</strong>
+          <ul>
+            <li><b>HR Pillars (ADR):</b> Acquire, Develop, Retain</li>
+            <li><b>Framework (VPM):</b> Shared Vision, Integrated Processes, Unified Metrics</li>
+            <li><b>R&amp;D Goals (PTE):</b> Innovation Pipeline, Time-to-market, Research Excellence</li>
+          </ul>
+        </div>
+      </div>
+      <table>
+        <tr><th>Implementation Phase</th><th>Timeline</th><th>Key Actions</th></tr>
+        <tr><td>Quick Wins</td><td>Months 1–3</td><td>Align onboarding, map skill gaps, cross-functional talent committees</td></tr>
+        <tr><td>Medium Term</td><td>Months 4–8</td><td>Targeted upskilling, embed HRBPs in R&amp;D, refine metrics</td></tr>
+        <tr><td>Long Term</td><td>Months 9–12</td><td>Full HR-R&amp;D integration, sustained pipeline, talent ROI</td></tr>
+      </table>
+      <p style="font-size:0.86rem;"><strong>Rollout:</strong> Assess &rarr; Pilot &rarr; Rollout. <strong>Touchpoints:</strong> R&amp;D-tailored reviews, milestone rewards, knowledge sharing. <strong>Metrics:</strong> patents/prototypes, engagement, retention. <strong>Cases:</strong> <b>3M</b> (HRBPs in labs), <b>DeepMind</b> (co-designed frameworks), <b>Siemens</b> (skill gaps forecast 3 years ahead).</p>
+      <div class="drdo-box"><strong>DRDO Example (AMCA Lab):</strong> Stealth-materials talent gap &rarr; HR + PD share vision &rarr; hiring timed to design reviews &rarr; judged on prototypes + retention.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Misalignments = <b>TSCC</b> &bull; Pillars = <b>ADR</b> &bull; Goals = <b>PTE</b> &bull; Framework = <b>VPM</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 2 of 20</span>
+      <h2>Competency Mapping &amp; Competency Building</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Mapping = find what skills each role needs &amp; the gap. Building = close the gap via training, mentoring &amp; experience.</div>
+      <div class="quote">"A systematic process of identifying the specific skills, knowledge, abilities and behaviours required for individuals to perform effectively in their roles."</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>3 Elements (KSB) &amp; 4 Types (CLFT)</strong>
+          <ul>
+            <li><b>KSB:</b> Knowledge, Skills, Behaviours</li>
+            <li><b>Core:</b> communication, collaboration, adaptability</li>
+            <li><b>Leadership:</b> strategic thinking, EI, influence</li>
+            <li><b>Functional:</b> role-function expertise (e.g., HR)</li>
+            <li><b>Technical:</b> job-specific tech standards</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>4-Step Mapping &amp; Building</strong>
+          <ul>
+            <li><b>Mapping (I-D-A-D):</b> Identify roles &rarr; Define competencies &rarr; Assess gaps &rarr; Develop framework</li>
+            <li><b>Assessment:</b> 360&deg; feedback, Behavioural interviews, Skills testing</li>
+            <li><b>Building (3 Routes):</b> Training programs, Mentorship, Experiential learning</li>
+            <li><b>Process:</b> Gap &rarr; Design &rarr; Implement &rarr; Evaluate</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;"><strong>Iceberg Model (Gp Capt Bedi):</strong> Above water = visible <em>Technical</em> skills (easy to measure). Below water = hidden <em>Behavioural</em> traits (strategic thinking, leadership, teamwork, ethics)—main driver as a scientist rises.</p>
+      <div class="drdo-box"><strong>DRDO Example (SDR Lab, 25 scientists):</strong> Map roles &rarr; only 3 are strong in SDR/FPGA. Build: 8 trained, 3 experts mentor juniors, 4 rotated to SDR lab &rarr; evaluate next year.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>KSB</b> &bull; <b>I-D-A-D</b> &bull; <b>CLFT</b> ("Core Leaders Find Talent") &bull; <b>360, Interview, Test</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" data-page="2" data-title="Topics 3–4: Teams & Rewards" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 2 of 10 &bull; Part A: People &amp; Knowledge</div>
+        <h1 class="page-title">Team Dynamics &amp; Reward Systems</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(2)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 3 of 20</span>
+      <h2>Team Dynamics &amp; Building Collaborative R&amp;D Teams</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Teams grow Form &rarr; Storm &rarr; Norm &rarr; Perform (&rarr; Adjourn). Trust, transparency &amp; shared purpose drive collaboration. Handle conflict via Thomas-Kilmann.</div>
+      <p style="font-size:0.86rem;"><strong>5 Elements:</strong> Communication patterns, Clear roles, Trust &amp; psychological safety, Conflict resolution, Shared goals. <strong>3 Pillars of Collaboration:</strong> Build <b>Trust</b>, Foster <b>Transparency</b>, Align on <b>Shared Purpose</b>.</p>
+      <h3>Tuckman's Model of Team Development</h3>
+      <table>
+        <tr><th>Stage</th><th>Key Behaviour</th><th>Team Output</th></tr>
+        <tr><td><b>Forming</b></td><td>Polite, unclear roles, rely on leader</td><td>Low–Moderate</td></tr>
+        <tr><td><b>Storming</b></td><td>Conflict, ego, competing ideas</td><td>Drops (dip)</td></tr>
+        <tr><td><b>Norming</b></td><td>Rules, trust, collaborative workflows</td><td>Rising</td></tr>
+        <tr><td><b>Performing</b></td><td>High synergy, mutual accountability</td><td>Peak R&amp;D output</td></tr>
+        <tr><td><b>(Adjourning)</b></td><td>Project closes, lessons recorded</td><td>Handover</td></tr>
+      </table>
+      <h3>Thomas-Kilmann Conflict Modes (Assertiveness vs Cooperativeness)</h3>
+      <div class="grid-4">
+        <div class="mini-card"><strong>Collaborating (Win-Win)</strong>Best for important technical disputes.</div>
+        <div class="mini-card"><strong>Compromising</strong>Split the difference under time pressure.</div>
+        <div class="mini-card"><strong>Competing (Win-Lose)</strong>Urgent safety decisions.</div>
+        <div class="mini-card"><strong>Accommodating / Avoiding</strong>Yield if minor to you / Withdraw on trivial issues.</div>
+      </div>
+      <p style="font-size:0.85rem;"><strong>7 Causes of Conflict:</strong> Individual differences, resource competition, different perceptions, values, beliefs, cultural differences, job-design disparity. <strong>Servant Leadership:</strong> empower members, remove obstacles, build safety.</p>
+      <div class="drdo-box"><strong>DRDO Example (AMCA S-duct):</strong> Aero wanted straight duct, stealth wanted bend (Storming) &rarr; shared data + survival goal (Transparency &amp; Purpose) &rarr; Norming &rarr; Performing.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Tuckman = <b>Form, Storm, Norm, Perform</b> &bull; Pillars = <b>Trust, Transparency, Target</b> &bull; TK = <b>CCCAA</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 4 of 20</span>
+      <h2>Designing Effective Reward Systems</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Reward = Compensation + Recognition + Growth. Must be fair, transparent, goal-aligned &amp; flexible. Reward both team and individual.</div>
+      <table>
+        <tr><th>3 Pillars (CRG)</th><th>4 Categories</th><th>4 Core Components (FTAF)</th></tr>
+        <tr><td><b>Compensation:</b> fair pay, bonuses</td><td>Base pay (salary)</td><td><b>Fairness:</b> merit-based equity</td></tr>
+        <tr><td><b>Recognition:</b> timely praise, awards</td><td>Variable pay (bonus, profit-share)</td><td><b>Transparency:</b> clear criteria</td></tr>
+        <tr><td><b>Growth:</b> training, career paths</td><td>Benefits &amp; perks (insurance, leave)</td><td><b>Alignment:</b> tied to goals</td></tr>
+        <tr><td></td><td>Non-monetary (awards, flexibility)</td><td><b>Flexibility:</b> tailored options</td></tr>
+      </table>
+      <p style="font-size:0.86rem;"><strong>Team vs Individual:</strong> Sir's <b>"World Cup vs Man of the Match"</b> — team gets the cup (group milestone award), standout gets the award (individual bonus). <strong>Recognition Types:</strong> Peer-to-peer, Manager-led, Company-wide.</p>
+      <p style="font-size:0.86rem;"><strong>Design (4 Steps):</strong> Assess needs &rarr; Define objectives &rarr; Select components &rarr; Set budget. <strong>Rollout:</strong> Plan &rarr; Pilot &rarr; Rollout &rarr; Continuous improvement.</p>
+      <div class="grid-4">
+        <div class="mini-card"><strong>Google</strong>Peer recognition: <b>+37%</b> engagement.</div>
+        <div class="mini-card"><strong>Salesforce</strong>V2MOM alignment: <b>+28%</b> productivity.</div>
+        <div class="mini-card"><strong>Microsoft</strong>Growth mindset: <b>-22%</b> turnover.</div>
+        <div class="mini-card"><strong>Tata</strong>"Dare to Try" rewards bold failures.</div>
+      </div>
+      <div class="drdo-box"><strong>DRDO Context:</strong> Govt pay is fixed (vs Intel/TCS), so rely on Technology Day/national awards, higher studies, leadership roles, and flight-test team + individual awards.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Pillars = <b>CRG</b> &bull; Components = <b>FTAF</b> &bull; Cases = <b>Google 37, Salesforce 28, Microsoft 22</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" data-page="3" data-title="Topics 5–6: Appraisal & KM" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 3 of 10 &bull; Part A: People &amp; Knowledge</div>
+        <h1 class="page-title">Appraisal, Career &amp; Knowledge Mapping</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(3)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 5 of 20</span>
+      <h2>Performance Appraisal &amp; Career Management in R&amp;D</h2>
+      <div class="core-box"><strong>Core Idea:</strong> R&amp;D results come late &amp; are uncertain—judge <em>outcomes and strategic impact</em> (self-reliance), not paper counts. Dual ladder keeps scientists growing.</div>
+      <p style="font-size:0.86rem;"><strong>Evaluation Paradox:</strong> Operations have immediate, repeatable, individual outputs; R&amp;D has high uncertainty, decades-long cycles, interdisciplinary teamwork, and delayed value (valuable learning from failure).</p>
+      <p style="font-size:0.86rem;"><strong>Holistic Appraisal Chain (I-P-O-O-S):</strong> <b>Inputs</b> (skills) &rarr; <b>Processes</b> (collaboration) &rarr; <b>Outputs</b> (papers, patents) &rarr; <b>Outcomes</b> (ToT, deployment) &rarr; <b>Strategic Impact</b> (self-reliance, national security).</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>4 Modern Evaluation Instruments</strong>
+          <ul>
+            <li><b>MBO:</b> joint goals &amp; technical milestones</li>
+            <li><b>Balanced Scorecard:</b> financial, stakeholder, process, growth</li>
+            <li><b>Competency-based:</b> tech + behaviour + leadership</li>
+            <li><b>360&deg; &amp; continuous feedback:</b> replaces once-a-year review</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>Dual Career Ladder</strong>
+          <ul>
+            <li><b>Technical Track:</b> Senior Scientist &rarr; Principal &rarr; Distinguished &rarr; Technical Fellow</li>
+            <li><b>Managerial Track:</b> Project Mgr &rarr; Program Mgr &rarr; Division Head &rarr; Director</li>
+            <li><i>Equal prestige &amp; pay avoids "a lost researcher and a poor manager".</i></li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;"><strong>4 Catalysts:</strong> Training, Mentoring, Coaching, Rotational assignments. <strong>Talent Lifecycle:</strong> Student &rarr; Scientist &rarr; Senior &rarr; Principal &rarr; Distinguished &rarr; Leader.</p>
+      <div class="drdo-box"><strong>DRDO Example (Researcher A vs B):</strong> A has 10 papers (TRL-2); B has 1 paper but delivered an indigenous seeker clearing user trials. <b>Bedi sir rates B higher</b> (strategic impact &gt; output volume).</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Chain = <b>I-P-O-O-S</b> ("I Prefer Outcomes Over Show") &bull; Instruments = <b>MBO, BSC, Competency, 360</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 6 of 20</span>
+      <h2>Knowledge Mapping for Technology Management</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Map <em>What, Where, Who, How</em> of knowledge to prevent brain drain and duplicate R&amp;D.</div>
+      <div class="quote">"The strategic visualisation of an organisation's intellectual assets and their relationships." (Bedi sir)</div>
+      <p style="font-size:0.86rem;"><strong>DIKW Refinery Pipeline:</strong> <b>Data</b> (raw telemetry) &rarr; <b>Information</b> (tracked object) &rarr; <b>Knowledge</b> (matched to threat signature) &rarr; <b>Wisdom</b> (choose intercept strategy).</p>
+      <table>
+        <tr><th>Dimension</th><th>Explicit Knowledge</th><th>Tacit Knowledge</th></tr>
+        <tr><td>Definition</td><td>Codified, documented, easily shared</td><td>Intuitive, experience-based, "savoir faire"</td></tr>
+        <tr><td>Storage</td><td>Manuals, CAD, databases, patents</td><td>The human brain</td></tr>
+        <tr><td>Transfer friction</td><td>Low (easy to copy)</td><td>High (needs mentorship/apprenticeship)</td></tr>
+        <tr><td>Defence example</td><td>Missile spec sheets</td><td>Veteran calibrating a radar array</td></tr>
+      </table>
+      <p style="font-size:0.86rem;"><strong>SECI Knowledge Spiral:</strong> <b>S</b>ocialisation (tacit&rarr;tacit) &rarr; <b>E</b>xternalisation (tacit&rarr;explicit) &rarr; <b>C</b>ombination (explicit&rarr;explicit) &rarr; <b>I</b>nternalisation (explicit&rarr;tacit).</p>
+      <p style="font-size:0.86rem;"><strong>7 Mapping Steps:</strong> 1. Objectives &rarr; 2. Identify domains &rarr; 3. Locate sources &rarr; 4. Capture &rarr; 5. Create Map &rarr; 6. Validate (SMEs) &rarr; 7. Maintain. <strong>4 Map Types:</strong> Competency, Process, Concept, Technology. <strong>NASA Case:</strong> captured Apollo/Shuttle veteran tacit knowledge in NASA Engineering Network.</p>
+      <div class="drdo-box"><strong>DRDO Example:</strong> Propulsion scientist retiring next year &rarr; apply 7 steps to save solid-motor grain design &amp; casting-defect know-how.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>What-Where-Who-How</b> &bull; <b>DIKW</b> &bull; 7 steps = <b>"Old Indian Lamps Can Make Very Mellow light"</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" data-page="4" data-title="Topics 7–8: Design & Time" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 4 of 10 &bull; Part A: People &amp; Knowledge</div>
+        <h1 class="page-title">Design Thinking &amp; Time Management</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(4)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 7 of 20</span>
+      <h2>Design Thinking (Human-Centred Innovation)</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Ask <em>"what should we build, and for whom?"</em> before <em>"how?"</em>. Iterate through Empathise &rarr; Define &rarr; Ideate &rarr; Prototype &rarr; Test; fail early, learn cheap.</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>Traditional Engineering vs Design Thinking</strong>
+          <ul>
+            <li><b>Question:</b> "How to build?" vs "What &amp; for whom?"</li>
+            <li><b>Start:</b> Specs vs Human need/context</li>
+            <li><b>Process:</b> Waterfall vs Iterative loop</li>
+            <li><b>Risk:</b> Fail late (expensive) vs Fail early (cheap)</li>
+            <li><b>Success:</b> Meets specs vs User adoption</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>5 Stages &amp; Toolkit</strong>
+          <ul>
+            <li><b>Empathise:</b> empathy maps, interviews</li>
+            <li><b>Define:</b> personas, problem statements</li>
+            <li><b>Ideate:</b> SCAMPER, brainwriting, Crazy 8s</li>
+            <li><b>Prototype:</b> paper mock-ups, rapid CAD</li>
+            <li><b>Test:</b> A/B testing, field simulation</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;"><strong>Innovation Funnel:</strong> <b>Design Thinking</b> (TRL 1–3, high ambiguity) &rarr; <b>Agile/Lean</b> &rarr; <b>Systems Engineering</b> (high TRL, integration). <strong>Field Inquiry:</strong> thick gloves hurt touchscreens; combat noise hides audio alerts; heavy armour blocks side panels.</p>
+      <div class="drdo-box"><strong>Cases:</strong> <b>GE MRI</b> (pirate-ship room cut sedation without changing machine). <b>Grounded Drone</b> (3D-printed joystick shell over glare-prone tablet). <b>Dr Kalam</b> (light missile-composite calipers for polio children).</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>"Every Designer Is Probably Testing"</b> &bull; Funnel = <b>DT &rarr; Agile &rarr; SE</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 8 of 20</span>
+      <h2>Time Management</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Time has <strong>3 Zeros</strong> (no manufacture, no storage, no recovery). Prioritise (Pareto, Eisenhower), focus (deep work), execute consistently.</div>
+      <p style="font-size:0.86rem;"><strong>Compass vs Stopwatch:</strong> Effectiveness (doing the <em>right</em> things) beats Efficiency (doing things <em>right</em>). <strong>3 Threat Types (B-O-E):</strong> Behavioural (procrastination, multitasking), Operational (poor planning, no delegation), Environmental (notifications, aimless meetings).</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>Eisenhower Matrix</strong>
+          <ul>
+            <li><b>Urgent + Important:</b> DO NOW (crises, critical path)</li>
+            <li><b>Not Urgent + Important:</b> SCHEDULE (deep work, planning)</li>
+            <li><b>Urgent + Not Imp.:</b> DELEGATE (routine approvals)</li>
+            <li><b>Neither:</b> ELIMINATE (doomscrolling, busywork)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>Execution &amp; Project Tools</strong>
+          <ul>
+            <li><b>Pareto 80/20:</b> 20% actions &rarr; 80% results</li>
+            <li><b>Focus:</b> Pomodoro (25/5), Time blocking, Deep work, Batching, 2-min rule, Eat the frog</li>
+            <li><b>Project:</b> WBS, Gantt, PERT/CPM, Critical path, Slack</li>
+            <li><b>OS Cycle:</b> Goal &rarr; Plan &rarr; Prioritise &rarr; Execute &rarr; Monitor &rarr; Improve</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;"><strong>Iron Triangle (Gourav sir):</strong> More scope &rarr; more time + cost. Less time &rarr; more cost + less scope. Less budget &rarr; more time + less scope. <strong>Budget Flow:</strong> WBS &rarr; CPM &rarr; PMB + 10–30% management reserve.</p>
+      <div class="drdo-box"><strong>Cases:</strong> <b>ISRO Mangalyaan</b> (15-month launch window, PERT/CPM concurrent work, triaged non-essential payloads). Contrast: <b>Tejas</b> (~30 yrs vs 10-yr plan) shows asymmetric cost of delay.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>3 Zeros</b> &bull; Threats = <b>B-O-E</b> &bull; Formula = <b>Priorities &times; Focus &times; Consistency</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" data-page="5" data-title="Topics 9–10: Forecasting & Roadmap" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 5 of 10 &bull; Part B: Planning Technology</div>
+        <h1 class="page-title">Technology Forecasting &amp; Roadmapping</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(5)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 9 of 20</span>
+      <h2>Technology Forecasting</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Forecasting tells <em>when to invest and when to withdraw</em> using FoM trends, S-curves, Hype Cycle and the Bass model.</div>
+      <p style="font-size:0.86rem;"><strong>Why Forecast (I-E-L):</strong> <b>I</b>nvention vs innovation (feasibility vs profitability), <b>E</b>fficiency vs effectiveness, <b>L</b>imiting resources (scarce capital). <strong>Wrong Forecasts:</strong> Einstein on nuclear (1932), "640K enough", Andy Grove on pocket communicators, <b>Kodak</b> (bankrupt 2012).</p>
+      <div class="formula">FoM(t) = FoM₀ × (1 + r)^(t - t₀) &nbsp;&nbsp;|&nbsp;&nbsp; Bass Model: dN/dt = [p + q·N(t)/M] × [M - N(t)]</div>
+      <p style="font-size:0.85rem;"><strong>Sir's Growth Rates:</strong> Computing ~37%/yr (reaches human brain ~2043 vs Kurzweil 2045), Memory ~45%/yr, Air transport ~5.8%/yr, Li-ion ~5%/yr, Steel EAF tap-to-tap 3.3%/yr. <strong>Bass Model:</strong> <i>p</i> = innovation, <i>q</i> = imitation, <i>M</i> = market potential, <i>N(t)</i> = cumulative adopters (S-curve).</p>
+      <h3>Gartner Hype Cycle (5 Phases)</h3>
+      <ol>
+        <li><b>Technology Trigger:</b> R&amp;D, first funding, start-ups</li>
+        <li><b>Peak of Inflated Expectations:</b> hype, high prices (don't invest blindly!)</li>
+        <li><b>Trough of Disillusionment:</b> failures, &lt;5% adopt (= chasm; don't quit blindly!)</li>
+        <li><b>Slope of Enlightenment:</b> 2nd/3rd gen products, best practices</li>
+        <li><b>Plateau of Productivity:</b> mainstream, 20–30% adopted</li>
+      </ol>
+      <div class="drdo-box"><strong>DRDO Forecast List:</strong> 5-yr: LCA Mk-2, AIP, LRSAM, autonomous systems. 10-yr: hypersonic cruise missile, AMCA, fighter engine, EM rail gun, UCAV.</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>I-E-L</b> &bull; Hype = <b>"Tiger Pounces, Then Slowly Plays"</b> (Trigger, Peak, Trough, Slope, Plateau).</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 10 of 20</span>
+      <h2>Technology Roadmapping (ATRA)</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Shows <em>which tech, for which product, by when, at what performance</em>. ATRA asks 4 questions and ends in <b>START / STOP / KEEP / CHANGE</b>.</div>
+      <div class="quote">"A technology roadmap is a plan that shows which technologies will be used, by which current or future product (or service or mission), by when these technologies have to be ready and at what level of performance." (De Weck)</div>
+      <p style="font-size:0.86rem;"><strong>4 Layers:</strong> <b>WHY</b> (drivers/threats) &larr; <b>WHAT</b> (products/platforms) &larr; <b>HOW</b> (technologies) &larr; <b>WHEN</b> (projects, TRL gates, 1–3y / 3–10y / &gt;10y). <strong>4 Failures Fixed:</strong> Strategy-R&amp;D disconnect, too many options, long lead times, weak justification.</p>
+      <table>
+        <tr><th>ATRA Question</th><th>Focus</th></tr>
+        <tr><td>1. Where are we today?</td><td>Status quo, FoM benchmark vs competitors</td></tr>
+        <tr><td>2. Where could we go?</td><td>Options via customer pull + tech push</td></tr>
+        <tr><td>3. Where should we go?</td><td>Prioritise scenarios, set FoM targets</td></tr>
+        <tr><td>4. Where are we going?</td><td>Fit budget: <b>START, STOP, KEEP, CHANGE</b></td></tr>
+      </table>
+      <p style="font-size:0.85rem;"><strong>11 ATRA Steps:</strong> 1. Overview &rarr; 2. DSM dependencies &rarr; 3. OPM model (ISO 19450) &rarr; 4. FoMs &amp; dFoM/dt &rarr; 5. Driver alignment &rarr; 6. Benchmarking &rarr; 7. Morphological/tradespace &rarr; 8. Financial (ANPV) &rarr; 9. R&amp;D portfolio &rarr; 10. Patents/papers &rarr; 11. Strategy statement (swoosh).</p>
+      <div class="drdo-box"><strong>DRDO Case (Body Armour):</strong> Soft I–IIIA (handguns), hard III–IV (rifles). FoMs: kJ/kg, ₹/vest, $/kJ, weight. Swoosh: lighter IIIA (2021) &rarr; III (2022) &rarr; lighter III (2026) &rarr; ultra-light III (2030) &rarr; IV (2035).</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> ATRA = <b>"Today, Could, Should, Going"</b> &rarr; <b>START, STOP, KEEP, CHANGE</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="page" data-page="6" data-title="Topics 11–12: FoM & TRL" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 6 of 10 &bull; Part B: Planning Technology</div>
+        <h1 class="page-title">Figures of Merit (FoM) &amp; TRL</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(6)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 11 of 20</span>
+      <h2>Figures of Merit (FoM)</h2>
+      <div class="core-box"><strong>Core Idea:</strong> FoM = one scalar, measurable number showing how good a technology is (<strong>Useful performance &divide; Resource consumed</strong>).</div>
+      <div class="formula">FoM = Useful Performance / Resource Consumed &nbsp;&nbsp;|&nbsp;&nbsp; Chain: Function → Key Attribute → FoM → Trend (dFoM/dt)</div>
+      <p style="font-size:0.86rem;"><strong>4 Conditions:</strong> Clear purpose, measurable attribute, consistent units, stable comparison basis. <strong>Steel EAF (1970–2000):</strong> Tap-to-tap 150&rarr;55 min (3.3%/yr), Electricity 550&rarr;375 kWh/ton (1.3%/yr), Electrode 6&rarr;1.8 lb/ton (~4%/yr).</p>
+      <h3>Worked Quiz: Drone Battery A vs B</h3>
+      <table>
+        <tr><th>Metric</th><th>Tech A</th><th>Tech B</th><th>Winner</th></tr>
+        <tr><td>Energy density (Wh/kg)</td><td>220</td><td><b>260</b></td><td><b>B</b> (max endurance per flight)</td></tr>
+        <tr><td>Cost / unit</td><td>₹18,000</td><td>₹28,000</td><td>A (cheaper)</td></tr>
+        <tr><td>Cycle life</td><td>500</td><td>300</td><td>A (longer life)</td></tr>
+        <tr><td>Wh/kg per ₹1,000</td><td><b>12.2</b></td><td>9.3</td><td><b>A</b> (training/many sorties)</td></tr>
+        <tr><td>Lifetime Wh/kg (× cycles)</td><td><b>1,10,000</b></td><td>78,000</td><td><b>A</b> (best total value)</td></tr>
+      </table>
+      <p style="font-size:0.84rem;"><em>Lesson:</em> The right FoM depends on the mission. A poorly chosen FoM distorts decisions.</p>
+      <div class="trick-box"><strong>Memory Trick:</strong> FoM = <b>"Gain &divide; Pain"</b> &bull; Chain = <b>F-K-F-T</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 12 of 20</span>
+      <h2>Technology Readiness Level (TRL)</h2>
+      <div class="core-box"><strong>Core Idea:</strong> TRL 1–9 measures maturity from idea to proven system. <strong>TRL 4–6 = Valley of Death</strong> (funding gap between lab &amp; user).</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>TRL 1–9 Scale (NASA/DRDO)</strong>
+          <ul>
+            <li><b>1–3 Research (Academia):</b> 1 Basic principles, 2 Concept, 3 Proof of concept</li>
+            <li><b>4–6 Development (Valley of Death):</b> 4 Lab validation (DDR), 5 Relevant env., 6 Prototype demo</li>
+            <li><b>7–9 Deployment (Industry/User):</b> 7 Operational demo, 8 Qualified, 9 Proven in operation (DRDO adds 10: Production)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>DPFM-2026 DRDO Project Categories</strong>
+          <ul>
+            <li><b>S&amp;T:</b> TRL 1 &rarr; 3 (basic/applied research)</li>
+            <li><b>TD(T):</b> TRL 2 &rarr; 4 (sub-system tech)</li>
+            <li><b>TD(S):</b> TRL 4 &rarr; 7 (full prototype vs PSQR)</li>
+            <li><b>MM (Mission Mode):</b> TRL 6 &rarr; 9 (field deployable; AoN by DAC/DPB)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;"><strong>Funding:</strong> Academia/DIA-CoE (1–3), Start-ups (3–6), MSMEs/TDF (5–9). DDR&amp;D funds 1–6; DDP funds 7–9. <strong>PRI</strong> = lowest TRL among critical sub-systems. ₹10 crore separates R&amp;D activities from projects.</p>
+      <div class="drdo-box"><strong>DRDO Examples:</strong> Tejas Mk1A (TRL 7–9, growth/production) &bull; AMCA (TRL 4–6, TD(S)) &bull; Quantum sensor at IIT DIA-CoE (TRL 1–3).</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>"1–3 think, 4–6 build, 7–9 field"</b> &bull; Valley = <b>"4 to 6, money is sick"</b> &bull; Categories = <b>S-T-T-M (1-3, 2-4, 4-7, 6-9)</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 7 -->
+  <section class="page" data-page="7" data-title="Topics 13–15: App, GAP & TLC" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 7 of 10 &bull; Part B: Planning Technology</div>
+        <h1 class="page-title">Application, GAP Analysis &amp; Life Cycle</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(7)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 13 of 20</span>
+      <h2>Application of Technology</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Technology = "a science of craft to solve a particular problem" (De Weck). <strong>Solow:</strong> 87.5% of output growth comes from tech advancement (only 12.5% from capital).</div>
+      <p style="font-size:0.86rem;"><strong>3 Components (Hard-Soft-Org):</strong> <b>Hardware</b> (antenna, T/R modules), <b>Software</b> (signal algorithms, manuals), <b>Orgware</b> (trained crew, maintenance, doctrine). <strong>Application Cycle (VII–XI):</strong> Commercialisation (ATAGS) &rarr; Diffusion/growth (Akash) &rarr; Maturity &amp; Saturation (Pinaka) &rarr; Decline/replacement (INDRA &rarr; Ashwini).</p>
+      <p style="font-size:0.86rem;"><strong>Routes by TRL:</strong> 1–3 DIA-CoE &bull; 4–6 TDF/JV/DcPP &bull; 7–9 Licensing/ToT (DEPA cream) &bull; Dual-use spin-off (bio-toilets).</p>
+      <div class="drdo-box"><strong>DRDO Example:</strong> <b>OBOX</b> (on-board aircraft oxygen &rarr; COVID hospitals) = existing tech, new application.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 14 of 20</span>
+      <h2>GAP Analysis &amp; Roadmapping in DRDO</h2>
+      <div class="core-box"><strong>Core Idea:</strong> <strong>Gap = Required capability &minus; Current trend</strong> at target year. DRDO closes gaps via S&amp;T Roadmap (with HQ-IDS &amp; LTIPP).</div>
+      <p style="font-size:0.86rem;"><strong>6 Steps:</strong> 1. Define requirement (QR/PSQR, Vision 2047) &rarr; 2. Assess current state (FoM, TRL) &rarr; 3. Benchmark &rarr; 4. Identify gaps (tech/skill/facility/time) &rarr; 5. Choose closure (make/buy/ally/scout/offsets) &rarr; 6. Put on roadmap &amp; review yearly.</p>
+      <p style="font-size:0.86rem;"><strong>DRDO Scale ("25-7-9-40-100-500"):</strong> 25 strategic drivers &rarr; 7 thrust areas &amp; 9 clusters &rarr; 40 roadmaps &rarr; 100+ FoMs &rarr; 500+ projects. <strong>Vision 2047:</strong> 2026–28 absorption (Akash-NG, Tejas Mk1A) &rarr; 2029–35 sovereign dominance (AMCA, DEWs) &rarr; 2036–47 global leadership. <strong>Embedded gaps (offsets):</strong> thermal barrier coating, hermetic glass-to-metal sealing.</p>
+      <div class="drdo-box"><strong>DRDO Example (Kaveri Engine):</strong> Need ~81 kN wet thrust; Kaveri gave ~70.5 kN &rarr; ~10 kN gap + hot-end tech &rarr; close via Ally/ToT, offsets, dry variant for Ghatak UCAV.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 15 of 20</span>
+      <h2>Technology Life Cycle (S-Curve &amp; Chasm)</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Born, grows, matures, declines (S-curve). Jump to the next curve at a <strong>discontinuity</strong>; cross the <strong>chasm</strong> between Early Adopters and Early Majority.</div>
+      <table>
+        <tr><th>S-Curve Phase</th><th>TRL</th><th>Strategy</th><th>DRDO Example</th></tr>
+        <tr><td><b>Embryonic</b></td><td>1–3</td><td>Seed &amp; Watch (80%+ fail)</td><td>AMCA feasibility/demos</td></tr>
+        <tr><td><b>Growth</b></td><td>4–7</td><td>Invest Heavily</td><td>Tejas Mk1A serial prod.</td></tr>
+        <tr><td><b>Mature</b></td><td>8–9</td><td>Harvest &amp; Sustain (PIP)</td><td>Pinaka MBRL variants</td></tr>
+        <tr><td><b>Decline</b></td><td>—</td><td>Divest / Phase out</td><td>INDRA &rarr; Ashwini radar</td></tr>
+      </table>
+      <p style="font-size:0.86rem;"><strong>Development (I–VI):</strong> money goes out. <strong>Application (VII–XI):</strong> value comes in. Between = Valley of Death. <strong>ATDP:</strong> Beg, Borrow, Buy, Steal. <strong>Rogers' Adopters:</strong> Innovators 2.5%, Early Adopters 13.5% | <b>CHASM</b> | Early Majority 34%, Late Majority 34%, Laggards 16%.</p>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>Seed, Invest, Harvest, Divest</b> (AMCA, Tejas, Pinaka, INDRA) &bull; Importance = <b>T-R-C-I-L</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 8 -->
+  <section class="page" data-page="8" data-title="Topics 16–18: Decisions & Innovation" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 8 of 10 &bull; Part C: Decisions, Innovation &amp; Valuation</div>
+        <h1 class="page-title">Scouting, R&amp;D Decisions &amp; Innovation Types</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(8)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 16 of 20</span>
+      <h2>Technology Scouting &amp; R&amp;D Decision Making</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Scout external tech first (avoid reinventing the wheel). Decide using posture, portfolio (Pearls/Oysters), stage-gates &amp; Make-Buy-Ally.</div>
+      <p style="font-size:0.86rem;"><strong>5 Knowledge Sources (PUSGI):</strong> <b>P</b>rivate inventors/lead users, <b>U</b>niversity labs, <b>S</b>tart-ups, <b>G</b>ovt/non-profit labs, <b>I</b>ndustrial firms. <strong>CI (legal) vs Espionage (illegal):</strong> patents, trade fairs, benchmarking vs hacking, theft, recruiting insiders.</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>R&amp;D Portfolio Matrix</strong>
+          <ul>
+            <li><b>Pearls:</b> high risk, high reward (AMCA)</li>
+            <li><b>Oysters:</b> exploratory, option value (small slice)</li>
+            <li><b>Bread &amp; Butter:</b> low-risk upgrades (steady core)</li>
+            <li><b>White Elephants:</b> low risk, low payoff (prune!)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>Make-Buy-Ally &amp; Postures</strong>
+          <ul>
+            <li><b>Make:</b> core + high capability</li>
+            <li><b>Ally/ToT/JV:</b> critical + capability gap</li>
+            <li><b>Buy/Outsource:</b> not core, no capability</li>
+            <li><b>Postures:</b> Attacker (Agni-V), Follower (BrahMos), Defender (Akash), Low-cost (Pinaka/Abhyas)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;"><strong>Stage-Gate:</strong> Gate on <em>TRL evidence</em>, not calendar date. "Kill fast, kill cheap." DRDO uses deterrence/mission survival (decades) vs commercial profit (quarters).</p>
+      <div class="trick-box"><strong>Memory Trick:</strong> Sources = <b>PUSGI</b> ("Please Use Scouts, Get Innovation") &bull; Postures = <b>Attack, Follow, Defend, Cut-price</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 17 of 20</span>
+      <h2>Competence-Enhancing vs Competence-Destroying</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Firm-specific! Enhancing builds on existing skills (<b>Intel</b> chips); Destroying makes old skills obsolete (<b>Kodak</b> digital camera).</div>
+      <table>
+        <tr><th>Feature</th><th>Competence-Enhancing</th><th>Competence-Destroying</th></tr>
+        <tr><td>Effect on incumbent</td><td>Strengthens it (low risk)</td><td>Weakens/replaces it ("success trap")</td></tr>
+        <tr><td>Examples</td><td>Intel generations; Pinaka 38&rarr;80/120 km; Tejas Mk1&rarr;1A</td><td>Kodak (invented digital 1975, bankrupt 2012); AESA vs mechanical radar</td></tr>
+      </table>
+      <p style="font-size:0.85rem;"><strong>Why Kodak failed:</strong> success trap, misread market (thought prints &gt; instant viewing), rigid "razor &amp; blades" model.</p>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 18 of 20</span>
+      <h2>Architectural vs Component Innovations</h2>
+      <div class="core-box"><strong>Core Idea:</strong> <b>Component</b> = change a part ("change a brick"). <b>Architectural</b> = change how parts link ("new building plan with same bricks").</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>Henderson-Clark Matrix (Links vs Core)</strong>
+          <ul>
+            <li><b>Incremental:</b> same links, same parts</li>
+            <li><b>Component/Modular:</b> same links, new part (FedEx two-wheelers; GaN T/R module)</li>
+            <li><b>Architectural:</b> new links, same parts (FedEx hub-and-spoke; Network-centric warfare/IACCS)</li>
+            <li><b>Radical:</b> new links, new parts</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>Dr Gourav Rao's Matrix (Tech &times; Market)</strong>
+          <ul>
+            <li><b>Incremental</b> (old/old): Pinaka 80&rarr;120 km</li>
+            <li><b>Disruptive</b> (new tech/old mkt): Loitering munitions</li>
+            <li><b>Architectural</b> (old tech/new mkt): OBOX</li>
+            <li><b>Radical</b> (new/new): Directed Energy Weapons</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Component = <b>brick</b>, Architectural = <b>plan</b> &bull; Gourav's grid = <b>I-D-A-R</b>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 9 -->
+  <section class="page" data-page="9" data-title="Topics 19–20: Valuation & TOPSIS" data-mins="5">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 9 of 10 &bull; Part C: Valuation &amp; Case Studies</div>
+        <h1 class="page-title">Cost-Based Valuation &amp; TOPSIS</h1>
+        <div class="page-time">Estimated read: 5 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(9)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 19 of 20</span>
+      <h2>Cost-Based Approach to Technology Valuation</h2>
+      <div class="core-box"><strong>Core Idea:</strong> Value = <strong>Replacement Cost &minus; Depreciation</strong>. Simple &amp; auditable for TRL 1–4, but ignores future earnings &amp; strategic value.</div>
+      <div class="formula">Worked Example (Sir): Dev $4.5M + Testing $0.8M + Doc $0.2M = $5.7M − Depreciation $0.7M = $5.0M</div>
+      <p style="font-size:0.86rem;"><strong>Other 5 Methods (comparison):</strong> Market (~$15–16M, licensing) &bull; Income/DCF ($4.72M @10%, commercial) &bull; Relief-from-royalty ($30M&times;5%=$1.5M/yr, patents) &bull; Real Options ($83M, high-risk R&amp;D) &bull; MCDA (Drone A 0.89, defence).</p>
+      <p style="font-size:0.86rem;"><strong>By TRL:</strong> 1–4 cost + real options; 5–7 cost + scenarios; 8–9 DCF/market/royalty. <strong>DRDO Cat A ToT fee</strong> = 5% of dev cost. <strong>Case lesson:</strong> <b>Tejas</b> is like <b>Jio</b> (staged options, reusable assets), <em>not</em> <b>Tata Nano</b> (one big bet).</p>
+      <div class="trick-box"><strong>Memory Trick:</strong> <b>"Kitne mein bana, minus ghisaai"</b> &bull; 4.5 + 0.8 + 0.2 = 5.7 &minus; 0.7 = <b>5.0</b>.</div>
+    </div>
+
+    <div class="card">
+      <span class="topic-badge">Topic 20 of 20</span>
+      <h2>Technology Valuation using TOPSIS</h2>
+      <div class="core-box"><strong>Core Idea:</strong> <em>Technique for Order of Preference by Similarity to Ideal Solution.</em> Best option is closest to A<sup>+</sup> (positive ideal) and farthest from A<sup>&minus;</sup> (negative ideal).</div>
+      <div class="formula">6 Steps: 1. Matrix xᵢⱼ → 2. Normalise rᵢⱼ = xᵢⱼ/√(Σx²) → 3. Weight vᵢⱼ = wⱼ·rᵢⱼ → 4. Ideals A⁺, A⁻ → 5. S* = √Σ(v-A⁺)², S' = √Σ(v-A⁻)² → 6. Closeness C = S' / (S* + S')</div>
+      <h3>Case 1: Vacation Spot (Sir's Worked Example)</h3>
+      <p style="font-size:0.84rem;">Weights (avg of Neeraja, Satwik, Ankit): Entertainment <b>4</b>, Facilities <b>2</b>, Travel cost <b>6</b>, Accommodation <b>8</b>. Ideals: A<sup>+</sup> = {2.60, 1.26, 2.94, 4.40}, A<sup>&minus;</sup> = {2.00, 1.10, 4.38, 5.12}.</p>
+      <table>
+        <tr><th>Alternative</th><th>S* (to A<sup>+</sup>)</th><th>S' (to A<sup>&minus;</sup>)</th><th>C = S'/(S*+S')</th><th>Rank</th></tr>
+        <tr><td><b>Lonavala &amp; Khandala</b></td><td>0.60</td><td>1.62</td><td><b>0.729</b></td><td><b>1</b></td></tr>
+        <tr><td>Diveagar</td><td>0.74</td><td>1.56</td><td>0.680</td><td>2</td></tr>
+        <tr><td>Sinhagad</td><td>1.48</td><td>0.77</td><td>0.343</td><td>3</td></tr>
+      </table>
+      <h3>Case 2: IoT Infrastructure Architecture</h3>
+      <p style="font-size:0.85rem;">Criteria: Cost 30% (min), Latency 25% (min), Scalability 25% (max), Cybersecurity 20% (max). Result: <b>Hybrid = 0.76 (Rank 1)</b> &gt; Pure Cloud = 0.54 (Rank 2) &gt; Edge = 0.31 (Rank 3). <i>Takeaway: TOPSIS rewards balance &amp; penalises deep single weaknesses.</i></p>
+      <div class="drdo-box"><strong>Case 3 / DRDO:</strong> Drone selection (AHP weights + TOPSIS): Drone A 0.89 &gt; B 0.76 &gt; C 0.64. Used for counter-drone selection (cost, range, TRL, indigenous %).</div>
+      <div class="trick-box"><strong>Memory Trick:</strong> Steps = <b>"Maa Ne Wahi Idli Sabko Chakhai"</b> (Matrix, Normalise, Weight, Ideals, Separation, Closeness).</div>
+    </div>
+  </section>
+
+  <!-- PAGE 10 -->
+  <section class="page" data-page="10" data-title="Master Revision + Self-Test" data-mins="4">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">Page 10 of 10 &bull; Final Revision &amp; Self-Test</div>
+        <h1 class="page-title">One-Page Cheat Sheet &amp; Self-Test</h1>
+        <div class="page-time">Estimated read: 4 min</div>
+      </div>
+      <button class="complete-btn" onclick="toggleComplete(10)">Mark Completed</button>
+    </div>
+
+    <div class="card">
+      <h2>Key Abbreviations (Rapid Scan)</h2>
+      <p style="font-size:0.82rem;line-height:1.7;">
+        <b>AESA</b> Active Electronically Scanned Array &bull; <b>AHP</b> Analytic Hierarchy Process &bull; <b>AIP</b> Air Independent Propulsion &bull; <b>AMCA</b> Advanced Medium Combat Aircraft &bull; <b>APAR</b> Annual Performance Assessment Report &bull; <b>ATDP</b> Acquired Tech Dev Cycle &bull; <b>ATRA</b> Advanced Tech Roadmap Architecture &bull; <b>CDR/PDR</b> Critical/Preliminary Design Review &bull; <b>CPM/PERT</b> Critical Path / Program Evaluation &amp; Review &bull; <b>DCF</b> Discounted Cash Flow &bull; <b>DDP/DDR&amp;D</b> Dept of Defence Production / R&amp;D &bull; <b>DIKW</b> Data-Info-Knowledge-Wisdom &bull; <b>DSM</b> Design Structure Matrix &bull; <b>FoM</b> Figure of Merit &bull; <b>HQ-IDS</b> HQ Integrated Defence Staff &bull; <b>iDEX</b> Innovation for Defence Excellence &bull; <b>IGMDP</b> Integrated Guided Missile Dev Prog &bull; <b>LTIPP</b> Long Term Integrated Perspective Plan &bull; <b>MBO</b> Management by Objectives &bull; <b>MBSE</b> Model-Based Systems Engg &bull; <b>MCDA/M</b> Multi-Criteria Decision Analysis &bull; <b>MM</b> Mission Mode &bull; <b>NIS/PIS</b> Negative/Positive Ideal Solution &bull; <b>PRI</b> Project Readiness Index &bull; <b>SECI</b> Socialisation-Externalisation-Combination-Internalisation &bull; <b>TDF</b> Tech Dev Fund &bull; <b>ToT</b> Transfer of Tech &bull; <b>TOPSIS</b> Technique for Order of Preference by Similarity to Ideal Solution &bull; <b>TRL</b> Tech Readiness Level &bull; <b>WBS</b> Work Breakdown Structure
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Interactive Self-Test Checklist (Saved in localStorage)</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Close your notes, answer aloud, and tick each one you nail. <strong id="quizCount">0 / 20</strong> topics checked.</p>
+      <div id="selfTestContainer"></div>
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <button class="nav-btn" id="prevBtn" onclick="goPage(currentPage - 1)">&larr; Previous Page</button>
+    <button class="nav-btn primary" id="nextBtn" onclick="goPage(currentPage + 1)">Next Page &rarr;</button>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = 'dt605_guide_state_v1';
+const TOTAL_PAGES = 10;
+
+const SELF_TEST = [
+  '1. HR Alignment: 4 misalignments (TSCC), VPM framework, Siemens (3 yrs ahead).',
+  '2. Competency: KSB, I-D-A-D mapping, CLFT types, 3 building routes, Iceberg.',
+  '3. Team Dynamics: Tuckman stages, 3 pillars, Thomas-Kilmann for technical disputes.',
+  '4. Reward Systems: CRG pillars, FTAF, World Cup vs Man of the Match, 37/28/22%.',
+  '5. Appraisal & Career: Evaluation paradox, I-P-O-O-S chain, Dual Career Ladder.',
+  '6. Knowledge Mapping: What-Where-Who-How, DIKW, Explicit vs Tacit, SECI, 7 steps.',
+  '7. Design Thinking: Core question shift, 5-stage loop + tools, GE MRI case.',
+  '8. Time Management: 3 Zeros, Eisenhower matrix, Iron Triangle, Mangalyaan.',
+  '9. Forecasting: I-E-L, FoM formula, 5 Hype Cycle phases, Bass model.',
+  '10. Roadmapping: De Weck definition, 4 ATRA questions, START/STOP/KEEP/CHANGE.',
+  '11. Figures of Merit: Formula, 4 conditions, Drone Battery A vs B answer.',
+  '12. TRL: All 9 levels, Valley of Death (4–6), S&T/TD(T)/TD(S)/MM entry-exit TRLs.',
+  '13. Application: De Weck tech definition, Hard-Soft-Org, Cycle VII–XI, OBOX.',
+  '14. GAP Analysis: Need−Now, HQ-IDS & LTIPP, 25-7-9-40-100-500, Kaveri gap.',
+  '15. Life Cycle: 4 S-curve phases, discontinuity, Rogers % & chasm location.',
+  '16. Scouting & Decisions: PUSGI sources, CI vs espionage, Pearls/Oysters, Make-Buy-Ally.',
+  '17. Competence Types: Enhancing (Intel) vs Destroying (Kodak 1975→2012).',
+  '18. Arch vs Component: FedEx (system vs 2-wheelers), Henderson-Clark & I-D-A-R.',
+  '19. Cost Valuation: 4.5+0.8+0.2−0.7 = $5.0M, 5 other methods, Tejas vs Jio/Nano.',
+  '20. TOPSIS: 6 steps + formula, Lonavala 0.729 / Diveagar 0.68 / Sinhagad 0.343, IoT 0.76.'
+];
+
+let state = loadState();
+let currentPage = state.currentPage || 1;
+let timerRunning = true;
+let timerInterval = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { completed: {}, checkedQuiz: {}, elapsedSec: 0, currentPage: 1 };
+}
+
+function saveState() {
+  state.currentPage = currentPage;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function buildNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = '';
+  document.querySelectorAll('.page').forEach(pg => {
+    const pNum = parseInt(pg.dataset.page);
+    const title = pg.dataset.title;
+    const mins = pg.dataset.mins;
+    const done = !!state.completed[pNum];
+    const li = document.createElement('li');
+    li.className = 'nav-item' + (pNum === currentPage ? ' active' : '') + (done ? ' done' : '');
+    li.innerHTML = `<span class="nav-badge">${done ? '&#10003;' : pNum}</span><span>${title}</span><span class="nav-meta">${mins}m</span>`;
+    li.onclick = () => {
+      goPage(pNum);
+      document.getElementById('sidebar').classList.remove('open');
+    };
+    nav.appendChild(li);
+  });
+}
+
+function buildSelfTest() {
+  const box = document.getElementById('selfTestContainer');
+  box.innerHTML = '';
+  let count = 0;
+  SELF_TEST.forEach((text, i) => {
+    const checked = !!state.checkedQuiz[i];
+    if (checked) count++;
+    const label = document.createElement('label');
+    label.className = 'check-item' + (checked ? ' checked' : '');
+    label.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleQuiz(${i})"><span>${text}</span>`;
+    box.appendChild(label);
+  });
+  document.getElementById('quizCount').textContent = `${count} / ${SELF_TEST.length}`;
+}
+
+function toggleQuiz(i) {
+  state.checkedQuiz[i] = !state.checkedQuiz[i];
+  saveState();
+  buildSelfTest();
+}
+
+function goPage(num) {
+  if (num < 1 || num > TOTAL_PAGES) return;
+  currentPage = num;
+  document.querySelectorAll('.page').forEach(pg => {
+    pg.classList.toggle('active', parseInt(pg.dataset.page) === currentPage);
+  });
+  const btn = document.querySelector(`.page[data-page="${currentPage}"] .complete-btn`);
+  if (btn) {
+    const isDone = !!state.completed[currentPage];
+    btn.classList.toggle('completed', isDone);
+    btn.textContent = isDone ? 'Completed \u2713' : 'Mark Completed';
+  }
+  document.getElementById('prevBtn').disabled = currentPage === 1;
+  document.getElementById('nextBtn').disabled = currentPage === TOTAL_PAGES;
+  saveState();
+  buildNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleComplete(pNum) {
+  state.completed[pNum] = !state.completed[pNum];
+  saveState();
+  updateProgress();
+  goPage(currentPage);
+}
+
+function updateProgress() {
+  const doneCount = Object.values(state.completed).filter(Boolean).length;
+  const pct = Math.round((doneCount / TOTAL_PAGES) * 100);
+  document.getElementById('progressText').textContent = `${doneCount} / ${TOTAL_PAGES} (${pct}%)`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.getElementById('timerDisplay').textContent = formatTime(state.elapsedSec || 0);
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      state.elapsedSec = (state.elapsedSec || 0) + 1;
+      document.getElementById('timerDisplay').textContent = formatTime(state.elapsedSec);
+      if (state.elapsedSec % 10 === 0) saveState();
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? 'Pause' : 'Start';
+}
+
+function resetTimer() {
+  state.elapsedSec = 0;
+  saveState();
+  document.getElementById('timerDisplay').textContent = '00:00';
+}
+
+function resetAll() {
+  if (!confirm('Reset all completed pages, checklist ticks, and timer?')) return;
+  state = { completed: {}, checkedQuiz: {}, elapsedSec: 0, currentPage: 1 };
+  saveState();
+  updateProgress();
+  buildSelfTest();
+  document.getElementById('timerDisplay').textContent = '00:00';
+  goPage(1);
+}
+
+// Init
+updateProgress();
+buildSelfTest();
+goPage(currentPage);
+startTimer();
+</script>
+</body>
+</html>
